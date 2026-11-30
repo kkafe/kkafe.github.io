@@ -43,7 +43,7 @@ export default function Hero() {
               Voir mes projets
               <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-            <a href={person.cv} download className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-3 font-medium transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-ink/30">
+            <a href={person.cv} download="CV-Kiliane-Kafe.pdf" className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-3 font-medium transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-ink/30">
               <DownloadIcon /> Télécharger mon CV
             </a>
           </m.div>

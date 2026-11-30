@@ -31,7 +31,7 @@ export default function Footer() {
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a
                 href={person.cv}
-                download
+                download="CV-Kiliane-Kafe.pdf"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-[#1d1c1a] transition-transform duration-200 hover:-translate-y-0.5"
               >
                 <DownloadIcon /> Télécharger mon CV
