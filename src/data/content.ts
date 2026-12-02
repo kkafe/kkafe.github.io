@@ -56,9 +56,11 @@ export const experiences: Job[] = [
     role: 'Développeur web',
     company: 'Assemblée Départementale de Mayotte',
     type: 'Stage',
+    tech: ['PHP', 'SQL', 'Git'],
     points: [
       "Développement d'un portail web interne de gestion des ressources humaines regroupant une FAQ RH, les actualités RH et un système de tickets d'assistance.",
       'Analyse des besoins des utilisateurs et gestion de la base de données.',
+      'Organisation du travail en méthode agile.',
     ],
   },
   {
@@ -101,8 +103,9 @@ export const projects: Project[] = [
     highlights: [
       'Gestion des produits, des utilisateurs, des paniers et des commandes',
       'Recueil et analyse des besoins du client lors d’entretiens',
-      'Conception et réalisation de la solution en équipe',
+      'Conception et réalisation de la solution en équipe, en méthode agile',
     ],
+    tech: ['PHP', 'SQL', 'Git'],
   },
   {
     id: 'projet-besoin-client',
@@ -111,6 +114,7 @@ export const projects: Project[] = [
     context: 'Projet en équipe',
     description: "Développement d'une application répondant au besoin exprimé par un client.",
     highlights: ['Collecte des besoins en entretien', 'Conception de la solution en équipe'],
+    tech: ['Java'],
   },
   {
     id: 'projet-bomberman',

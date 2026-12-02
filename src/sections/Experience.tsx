@@ -2,6 +2,7 @@ import { experiences } from '../data/content';
 import SectionHeader from '../components/SectionHeader';
 import Timeline from '../components/Timeline';
 import CompetenceLinks from '../components/CompetenceLinks';
+import TechLogo from '../components/TechLogo';
 
 export default function Experience() {
   return (
@@ -25,6 +26,15 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
+                {job.tech && (
+                  <ul className="mt-4 flex flex-wrap gap-2" aria-label="Langages et outils utilisés">
+                    {job.tech.map((name) => (
+                      <li key={name} className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1 text-[0.85rem]">
+                        <TechLogo name={name} size={16} /> {name}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <CompetenceLinks anchorId={job.id} />
               </div>
             ),
