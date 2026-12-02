@@ -16,6 +16,8 @@ import Neo4jOriginal from 'devicons-react/icons/Neo4jOriginal';
 import TypescriptOriginal from 'devicons-react/icons/TypescriptOriginal';
 import ReactOriginal from 'devicons-react/icons/ReactOriginal';
 import VuejsOriginal from 'devicons-react/icons/VuejsOriginal';
+import AngularOriginal from 'devicons-react/icons/AngularOriginal';
+import SymfonyOriginal from 'devicons-react/icons/SymfonyOriginal';
 import MysqlOriginal from 'devicons-react/icons/MysqlOriginal';
 import GitOriginal from 'devicons-react/icons/GitOriginal';
 
@@ -54,6 +56,8 @@ const LOGOS = {
   TypeScript: TypescriptOriginal,
   React: ReactOriginal,
   Vue: VuejsOriginal,
+  Angular: AngularOriginal,
+  Symfony: SymfonyOriginal,
   Git: GitOriginal,
   Oracle: OracleDatabase,
   MySQL: MysqlOriginal,

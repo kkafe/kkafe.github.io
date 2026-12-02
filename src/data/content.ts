@@ -143,7 +143,7 @@ export const education: Step[] = [
 // Les outils avec un logo (voir components/TechLogo.tsx pour la liste des logos disponibles)
 export const toolGroups: { title: string; items: TechLogoName[] }[] = [
   { title: 'Langages', items: ['Java', 'Python', 'C++', 'TypeScript'] },
-  { title: 'Développement web', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'React', 'Vue'] },
+  { title: 'Développement web', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'React', 'Vue', 'Angular', 'Symfony'] },
   { title: 'Bases de données', items: ['SQL', 'PL/SQL', 'Cypher'] },
   { title: 'Outils', items: ['Git', 'Oracle', 'MySQL', 'Neo4j', 'Godot', 'Vibe coding'] },
 ];

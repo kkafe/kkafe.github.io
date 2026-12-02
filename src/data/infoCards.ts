@@ -152,6 +152,26 @@ export const skillCards: Record<TechLogoName, Card> = {
     ],
     usage: 'Création d’interfaces web dynamiques.',
   },
+  Angular: {
+    kind: 'Framework web',
+    summary: 'Framework de Google, écrit en TypeScript, pour construire des applications web complètes.',
+    facts: [
+      { label: 'Créé en', value: '2016' },
+      { label: 'Éditeur', value: 'Google' },
+      { label: 'Rôle', value: 'Applications web' },
+    ],
+    usage: 'Développement d’applications web structurées en composants.',
+  },
+  Symfony: {
+    kind: 'Framework PHP',
+    summary: 'Framework PHP français pour développer des sites et des applications web côté serveur.',
+    facts: [
+      { label: 'Créé en', value: '2005' },
+      { label: 'Éditeur', value: 'SensioLabs' },
+      { label: 'Rôle', value: 'Côté serveur' },
+    ],
+    usage: 'Développement de la partie serveur d’applications web en PHP.',
+  },
   Git: {
     kind: 'Gestion de versions',
     summary: 'Outil qui garde l’historique de chaque modification du code et permet de travailler à plusieurs.',
