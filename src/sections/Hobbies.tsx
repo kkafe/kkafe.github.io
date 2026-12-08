@@ -38,7 +38,7 @@ function LazyGlobe(props: { trips: Trip[]; homes: Trip[]; focus: Trip | null }) 
 const TABS = ['Voyages', 'Jeux vidéo', 'Musique'] as const;
 type Tab = (typeof TABS)[number];
 // Ambiance de couleurs de chaque onglet (définie dans index.css)
-const MOODS: Record<Tab, string> = { Voyages: 'voyages', 'Jeux vidéo': 'jeux', Musique: 'musique' };
+const MOODS: Record<Tab, string> = { Voyages: 'base', 'Jeux vidéo': 'base', Musique: 'musique' };
 
 /* ---------- Voyages : liste des pays + globe ---------- */
 function Voyages() {

@@ -25,7 +25,7 @@ export default function Skills() {
         <m.div variants={stagger(0.08)} initial="hidden" whileInView="show" viewport={inView} className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {toolGroups.map((group) => (
             <m.div key={group.title} variants={fadeUp} className="rounded-2xl border border-line bg-surface p-6">
-              <h3 className="text-[0.82rem] font-medium tracking-[0.08em] text-muted uppercase">{group.title}</h3>
+              <h3 className="text-[0.95rem] font-medium text-muted">{group.title}</h3>
               <ul className="mt-4 grid gap-1">
                 {group.items.map((item) => (
                   <li key={item} className="-mx-2">
@@ -51,7 +51,7 @@ export default function Skills() {
         <m.div variants={stagger(0.08)} initial="hidden" whileInView="show" viewport={inView} className="mt-6 grid gap-6 md:grid-cols-3">
           {otherSkills.map((g) => (
             <m.div key={g.title} variants={fadeUp} className="rounded-2xl border border-line bg-surface p-6">
-              <h3 className="text-[0.82rem] font-medium tracking-[0.08em] text-muted uppercase">{g.title}</h3>
+              <h3 className="text-[0.95rem] font-medium text-muted">{g.title}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {g.items.map((it) => (
                   <li key={it} className="rounded-md border border-line px-3 py-1 text-[0.97rem] transition-colors duration-200 hover:border-accent/50 hover:text-accent">

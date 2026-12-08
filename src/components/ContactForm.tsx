@@ -9,7 +9,7 @@ import { person } from '../data/content';
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const field =
-  'mt-1.5 w-full rounded-lg border border-on-accent/30 bg-on-accent/10 px-4 py-3 text-on-accent placeholder:text-on-accent/55 transition-colors duration-200 focus:border-on-accent focus:bg-on-accent/15 focus:outline-none';
+  'mt-1.5 w-full rounded-lg border border-on-accent/30 bg-on-accent/10 px-4 py-3 text-on-accent placeholder:text-on-accent/65 transition-colors duration-200 focus:border-on-accent focus:bg-on-accent/15 focus:outline-none';
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
@@ -69,7 +69,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="inline-flex cursor-pointer items-center rounded-lg bg-on-accent px-6 py-3 font-medium text-accent transition-transform duration-200 hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex cursor-pointer items-center rounded-lg bg-on-accent px-6 py-3 font-medium text-accent transition-transform duration-200 active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
         >
           {status === 'sending' ? 'Envoi en cours…' : 'Envoyer le message'}
         </button>

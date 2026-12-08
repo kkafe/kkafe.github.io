@@ -18,18 +18,13 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
     <article
       id={p.id}
       onPointerMove={onMove}
-      className="proof-target group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface p-7 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_24px_50px_-28px_rgba(22,24,29,0.4)]"
-      style={{ backgroundImage: 'radial-gradient(320px circle at var(--x, -200px) var(--y, -200px), color-mix(in oklab, var(--color-accent) 7%, transparent), transparent 70%)' }}
+      className="proof-target group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface p-7 transition-colors duration-200 hover:border-ink/25"
     >
       {p.image && (
         <img src={p.image} alt={`Capture d’écran du projet ${p.title}`} loading="lazy" decoding="async" className="-mx-7 -mt-7 mb-6 aspect-[16/9] w-[calc(100%+3.5rem)] max-w-none object-cover" />
       )}
-      <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out-expo group-hover:scale-x-100" />
-      <div className="flex items-center justify-between gap-4">
-        <span className="rounded-full bg-accent-soft px-3 py-1 text-[0.82rem] font-medium text-accent">{p.category}</span>
-        <span className="text-[0.85rem] text-muted tabular-nums">{String(n).padStart(2, '0')}</span>
-      </div>
-      <h3 className="mt-5 text-[1.45rem] leading-snug font-semibold tracking-[-0.01em]">{p.title}</h3>
+      <p className="text-[0.92rem] text-muted">{p.category}</p>
+      <h3 className="mt-2 text-[1.45rem] leading-snug font-semibold tracking-[-0.01em]">{p.title}</h3>
       {p.context && <p className="mt-1 text-[0.95rem] text-muted">{p.context}</p>}
       <p className="mt-4 leading-relaxed">{p.description}</p>
       {p.highlights && (

@@ -10,12 +10,10 @@ import Education from './sections/Education';
 import Hobbies from './sections/Hobbies';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
-import useMood from './hooks/useMood';
 
 const loadFeatures = () => import('./animations/motion-features').then((r) => r.default);
 
 export default function App() {
-  useMood();
   return (
     // reducedMotion="user" : animations coupées si le visiteur l'a demandé dans son système
     // LazyMotion + « m » : seules les fonctions d'animation utilisées sont chargées (site plus léger)

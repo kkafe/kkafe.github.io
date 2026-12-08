@@ -13,19 +13,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Palette du CV : blanc, gris clair, noir et le taupe de la colonne de gauche comme couleur d'accent.
+ * Une seule palette pour tout le site : les tons chauds de la pierre (le mur de la photo de profil),
+ * l'encre de la signature, et un seul accent, le vert du lagon de Mayotte, réservé aux actions et à la sélection.
  * Changez les couleurs ici, tout le site suit.
  */
 @theme {
-  /* Couleurs reprises du CV */
-  --color-paper: #ffffff; /* fond de page, blanc comme la feuille du CV */
+  --color-paper: #fafaf8; /* fond de page, presque blanc */
   --color-surface: #ffffff; /* cartes */
-  --color-subtle: #efedea; /* sections alternées, le gris clair de l'en-tête du CV */
-  --color-ink: #1d1c1a; /* texte principal, noir du CV */
-  --color-muted: #66635c; /* texte secondaire */
-  --color-line: #e2dfda; /* bordures */
-  --color-accent: #58554c; /* couleur d'accent, le taupe de la colonne du CV */
-  --color-accent-soft: #ecebe7; /* fond très léger teinté de taupe */
+  --color-subtle: #efe9e0; /* fonds discrets, la pierre de la photo */
+  --color-ink: #1f1c18; /* texte principal, l'encre */
+  --color-muted: #5e574d; /* texte secondaire */
+  --color-line: #e2dace; /* traits fins */
+  --color-accent: #0b6b5d; /* accent unique : vert lagon */
+  --color-accent-soft: #e2eeea;
   --color-on-accent: #ffffff;
 
   --font-sans: 'Jost Variable', 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
@@ -35,15 +35,15 @@
 
 .dark {
   color-scheme: dark;
-  --color-paper: #141311;
-  --color-surface: #1c1b18;
-  --color-subtle: #181715;
-  --color-ink: #f1efea;
-  --color-muted: #a8a397;
-  --color-line: #2e2c28;
-  --color-accent: #cfc9bd;
-  --color-accent-soft: #2a2824;
-  --color-on-accent: #1d1c1a;
+  --color-paper: #15130f;
+  --color-surface: #1d1a16;
+  --color-subtle: #191713;
+  --color-ink: #f1ece4;
+  --color-muted: #aaa195;
+  --color-line: #2f2a24;
+  --color-accent: #5ec4b0;
+  --color-accent-soft: #17302b;
+  --color-on-accent: #0a1f1b;
 }
 
 @layer base {
@@ -74,6 +74,9 @@
   }
   h1, h2, h3 {
     text-wrap: balance;
+  }
+  p, li, dd {
+    text-wrap: pretty;
   }
   ::selection {
     background: var(--color-accent);
@@ -176,7 +179,7 @@
   [data-mood-follow] { transition: none; }
 }
 
-/* Panneaux de section : fond de leur ambiance, coins arrondis en haut, légère ombre sur le panneau précédent */
+/* Sections à plat, séparées par un trait fin */
 @layer base {
   section[data-mood] {
     background-color: var(--color-paper);
@@ -185,178 +188,11 @@
 }
 @layer components {
   .mood-panel {
-    position: relative;
-    margin-top: -2rem;
-    border-radius: 2rem 2rem 0 0;
-    box-shadow: 0 -24px 48px -36px rgb(0 0 0 / 0.45);
+    border-top: 1px solid var(--color-line);
   }
 }
 
-/* Ambiance de base (accueil, contact, barre du haut) : les couleurs du CV */
-[data-mood='base'] {
-  --color-paper: #ffffff;
-  --color-surface: #ffffff;
-  --color-subtle: #efedea;
-  --color-ink: #1d1c1a;
-  --color-muted: #66635c;
-  --color-line: #e2dfda;
-  --color-accent: #58554c;
-  --color-accent-soft: #ecebe7;
-  --color-on-accent: #ffffff;
-}
-.dark [data-mood='base'] {
-  --color-paper: #141311;
-  --color-surface: #1c1b18;
-  --color-subtle: #181715;
-  --color-ink: #f1efea;
-  --color-muted: #a8a397;
-  --color-line: #2e2c28;
-  --color-accent: #cfc9bd;
-  --color-accent-soft: #2a2824;
-  --color-on-accent: #1d1c1a;
-}
-
-/* Profil : turquoise du lagon de Mayotte */
-[data-mood='profil'] {
-  --color-paper: #f1f9f8;
-  --color-surface: #ffffff;
-  --color-subtle: #e1f2f0;
-  --color-ink: #0f2b29;
-  --color-muted: #4b6c69;
-  --color-line: #cfe7e4;
-  --color-accent: #0e8a7f;
-  --color-accent-soft: #d8efec;
-  --color-on-accent: #ffffff;
-}
-
-.dark [data-mood='profil'] {
-  --color-paper: #0b1c1b;
-  --color-surface: #112624;
-  --color-subtle: #0e2220;
-  --color-ink: #e8f6f4;
-  --color-muted: #94b9b5;
-  --color-line: #1d3634;
-  --color-accent: #3fc9bb;
-  --color-accent-soft: #13302d;
-  --color-on-accent: #06201d;
-}
-
-/* Expérience : bleu marine et or, l'univers professionnel et institutionnel */
-[data-mood='experience'] {
-  --color-paper: #0d1626;
-  --color-surface: #142036;
-  --color-subtle: #111c30;
-  --color-ink: #eef2fa;
-  --color-muted: #9aa8c2;
-  --color-line: #24324c;
-  --color-accent: #e2b54b;
-  --color-accent-soft: #1c2940;
-  --color-on-accent: #121a2c;
-}
-
-/* Projets : thème d'éditeur de code, ardoise et cyan */
-[data-mood='projets'] {
-  --color-paper: #0f1218;
-  --color-surface: #171c25;
-  --color-subtle: #141922;
-  --color-ink: #e6edf3;
-  --color-muted: #8b98a8;
-  --color-line: #252c38;
-  --color-accent: #38d3ee;
-  --color-accent-soft: #16242e;
-  --color-on-accent: #06151b;
-}
-
-/* Compétences : indigo, couleur de la tech et de la formation BUT */
-[data-mood='competences'] {
-  --color-paper: #f6f5fe;
-  --color-surface: #ffffff;
-  --color-subtle: #ebe9fc;
-  --color-ink: #1b1838;
-  --color-muted: #5d5a85;
-  --color-line: #dddaf6;
-  --color-accent: #4f46e5;
-  --color-accent-soft: #e4e2fb;
-  --color-on-accent: #ffffff;
-}
-
-.dark [data-mood='competences'] {
-  --color-paper: #12112a;
-  --color-surface: #1a1838;
-  --color-subtle: #161532;
-  --color-ink: #eceaff;
-  --color-muted: #a6a3d2;
-  --color-line: #2a2850;
-  --color-accent: #8b85ff;
-  --color-accent-soft: #221f45;
-  --color-on-accent: #0d0b24;
-}
-
-/* Formation : rose brique de Toulouse, la ville rose où j'étudie */
-[data-mood='formation'] {
-  --color-paper: #fcf4f1;
-  --color-surface: #ffffff;
-  --color-subtle: #f7e5de;
-  --color-ink: #2e1611;
-  --color-muted: #7a554b;
-  --color-line: #efd9d0;
-  --color-accent: #b4523a;
-  --color-accent-soft: #f6e1d9;
-  --color-on-accent: #ffffff;
-}
-
-.dark [data-mood='formation'] {
-  --color-paper: #1e1210;
-  --color-surface: #281815;
-  --color-subtle: #231512;
-  --color-ink: #f8ebe7;
-  --color-muted: #c4a49b;
-  --color-line: #3a2622;
-  --color-accent: #e98b72;
-  --color-accent-soft: #331e1a;
-  --color-on-accent: #1e0c08;
-}
-
-/* Voyages : bleu océan (clair) */
-[data-mood='voyages'] {
-  --color-paper: #f1f7fb;
-  --color-surface: #ffffff;
-  --color-subtle: #e1eef6;
-  --color-ink: #10283a;
-  --color-muted: #4f6b7e;
-  --color-line: #d3e3ee;
-  --color-accent: #1f6fa8;
-  --color-accent-soft: #dbeaf5;
-  --color-on-accent: #ffffff;
-}
-
-/* Voyages en mode sombre : bleu nuit */
-.dark [data-mood='voyages'] {
-  --color-paper: #0c1824;
-  --color-surface: #12212f;
-  --color-subtle: #0f1d2a;
-  --color-ink: #eaf3fa;
-  --color-muted: #9bb3c6;
-  --color-line: #1e3345;
-  --color-accent: #5cb2ec;
-  --color-accent-soft: #15293a;
-  --color-on-accent: #08131d;
-}
-
-/* Jeux vidéo : nuit violette et néon */
-[data-mood='jeux'] {
-  --color-paper: #0e0a1c;
-  --color-surface: #18122d;
-  --color-subtle: #140f26;
-  --color-ink: #f3f0ff;
-  --color-muted: #a99fcd;
-  --color-line: #2a2147;
-  --color-accent: #9b6bff;
-  --color-accent-soft: #221a3d;
-  --color-on-accent: #ffffff;
-}
-
-/* Musique : noir et vert, façon lecteur de musique */
+/* Seule ambiance gardée : l'onglet Musique, façon lecteur de musique */
 [data-mood='musique'] {
   --color-paper: #121212;
   --color-surface: #181818;
@@ -382,31 +218,17 @@
     animation: grow-x linear both;
     animation-timeline: scroll(root);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    /* Entrée des sections : le contenu monte et apparaît quand le panneau arrive */
-    .mood-panel > * {
-      animation: scene-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 75%;
-    }
-    /* Accueil : le quadrillage et la photo descendent un peu moins vite que la page */
-    .parallax-grid,
-    .parallax-photo {
-      animation: parallax linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-    .parallax-photo { --parallax: 60px; }
-    .parallax-grid { --parallax: 120px; }
-  }
 }
 @keyframes grow-x {
   to { transform: scaleX(1); }
 }
-@keyframes scene-in {
-  from { opacity: 0.2; transform: translateY(64px) scale(0.97); }
-  to { opacity: 1; transform: none; }
+
+/* Bloc Contact : l'encre de la signature en fond, le papier en texte */
+.contact-card {
+  --color-accent: #24211c;
+  --color-on-accent: #f8f5f0;
 }
-@keyframes parallax {
-  to { transform: translateY(var(--parallax)); }
+.dark .contact-card {
+  --color-accent: #221f1a;
+  --color-on-accent: #f1ece4;
 }

@@ -8,7 +8,7 @@ Portfolio personnel d'un étudiant en 3e année de BUT Informatique à l'IUT de 
 
 ## Fonctionnalités
 
-- **Ambiances de couleurs par section** : chaque partie du site a sa palette (turquoise pour le profil, marine et or pour l'expérience, noir et vert pour la musique…), avec des panneaux qui glissent les uns sur les autres au défilement.
+- **Une identité visuelle unique** : une seule palette tirée de la photo de profil (tons de pierre, encre) et un seul accent, le vert du lagon de Mayotte. Seul l'onglet Musique garde une ambiance noir et vert de lecteur de musique.
 - **Animations fluides** : les animations liées au défilement sont calculées par le navigateur (CSS `animation-timeline`), sans JavaScript pendant le scroll.
 - **Six compétences** en accordéon, ouvertes au survol : pour chacune, ma progression et les projets qui la prouvent.
 - **Liens entre projets et compétences** dans les deux sens : chaque projet renvoie aux compétences qu'il mobilise, chaque compétence renvoie à ses preuves.
@@ -73,9 +73,9 @@ portfolio-react/
 │   │   ├── content.ts             Profil, expériences, projets, compétences et leurs preuves, loisirs
 │   │   ├── infoCards.ts           Contenu des cartes (langages et pays)
 │   │   └── globe-land-dots.json   Points des continents pour le globe
-│   ├── hooks/                     Section active, ambiance de couleurs, couleurs du thème
+│   ├── hooks/                     Section active, couleurs du thème
 │   ├── animations/                Réglages des animations (Motion)
-│   ├── styles/global.css          Couleurs, ambiances et animations de défilement
+│   ├── styles/global.css          Palette de couleurs et animations
 │   └── assets/
 │       ├── fonts/                 Police de la signature
 │       └── images/                Photo de profil, affiches (games/) et pochettes (music/)

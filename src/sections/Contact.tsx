@@ -26,15 +26,11 @@ export default function Contact() {
         initial="hidden"
         whileInView="show"
         viewport={inView}
-        className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-accent px-7 py-16 text-on-accent sm:px-12 md:px-16 md:py-20"
+        className="relative mx-auto max-w-6xl overflow-hidden contact-card rounded-3xl bg-accent px-7 py-16 text-on-accent sm:px-12 md:px-16 md:py-20"
       >
-        <div aria-hidden className="grid-bg absolute inset-0 opacity-15" />
         <div className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
-          <m.p variants={fadeUp} className="text-[0.85rem] font-medium tracking-[0.12em] uppercase opacity-80">
-            Contact
-          </m.p>
-          <m.h2 variants={fadeUp} id="contact-title" className="mt-3 text-[clamp(2rem,1.4rem+2vw,3rem)] leading-tight font-semibold tracking-[-0.015em]">
+          <m.h2 variants={fadeUp} id="contact-title" className="text-[clamp(2rem,1.4rem+2vw,3rem)] leading-tight font-semibold tracking-[-0.015em]">
             Travaillons ensemble
           </m.h2>
           <m.p variants={fadeUp} className="mt-4 text-[1.12rem] opacity-85">
@@ -42,10 +38,10 @@ export default function Contact() {
           </m.p>
 
           <m.div variants={fadeUp} className="mt-9 flex flex-wrap gap-3">
-            <a href={`mailto:${person.email}`} className="inline-flex items-center gap-2 rounded-lg bg-on-accent px-5 py-3 font-medium text-accent transition-transform duration-200 hover:-translate-y-0.5">
+            <a href={`mailto:${person.email}`} className="inline-flex items-center gap-2 py-3 font-medium underline decoration-on-accent/40 underline-offset-4 transition-colors duration-200 hover:decoration-on-accent">
               <MailLogo size={20} /> {person.email}
             </a>
-            <button type="button" onClick={copy} className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-on-accent/40 px-5 py-3 font-medium transition-colors duration-200 hover:bg-on-accent/10">
+            <button type="button" onClick={copy} className="inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-3 text-[0.95rem] opacity-80 transition-[opacity,background-color] duration-200 hover:bg-on-accent/10 hover:opacity-100">
               <AnimatePresence mode="wait" initial={false}>
                 <m.span key={copied ? 'ok' : 'copy'} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2, ease }} className="inline-flex items-center gap-2">
                   {copied ? <CheckIcon /> : <CopyIcon />}
