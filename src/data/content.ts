@@ -3,6 +3,10 @@
  * Modifiez ce fichier pour changer une phrase, ajouter un projet, une compétence ou un voyage :
  * le site se met à jour tout seul (npm run dev).
  */
+import imgEcommerce from '../assets/images/projects/ecommerce-maison-rose.webp';
+import imgBesoinClient from '../assets/images/projects/besoin-client-outil-modelisation.webp';
+import imgBomberman from '../assets/images/projects/bomberman.webp';
+import imgBaseDeDonnees from '../assets/images/projects/base-de-donnees-windesign.webp';
 import type { TechLogoName } from '../components/TechLogo';
 
 export const person = {
@@ -36,7 +40,7 @@ export const intro =
 export const about = {
   paragraphs: [
     "Mon approche part toujours du besoin des utilisateurs. Je mène des entretiens pour recueillir leurs attentes, je conçois la solution en équipe, puis je la développe, de l'interface web jusqu'à la base de données.",
-    "Dans le cadre de ma formation, j'ai également réalisé des projets qui m'ont permis d'explorer d'autres domaines, notamment un jeu de type Bomberman avec le moteur Godot et une simulation du jeu de la vie.",
+    "Dans le cadre de ma formation, j'ai également réalisé des projets qui m'ont permis d'explorer d'autres domaines, notamment un jeu de type Bomberman avec le moteur Godot et la conception d'une base de données.",
   ],
   facts: [
     { label: 'Formation', value: 'BUT Informatique', detail: 'IUT de Blagnac, 2024–2027' },
@@ -79,7 +83,9 @@ export const experiences: Job[] = [
  * tech : logos affichés sur la carte (noms de la liste TechLogoName dans components/TechLogo.tsx)
  * link : facultatif, par exemple le dépôt GitHub du projet
  * Les compétences affichées sur la carte sont déduites automatiquement des preuves listées dans « competences » plus bas.
- * image : facultatif, une capture d'écran du projet (dossier assets/images/projects)
+ * image : capture d'écran du projet (dossier assets/images/projects), affichée dans le carrousel et agrandie au clic
+ * imageAlt : description de la capture pour les lecteurs d'écran
+ * pixelArt : true pour une image en pixels (jeu), agrandie sans flou
  */
 export type Project = {
   id: string;
@@ -91,6 +97,8 @@ export type Project = {
   tech?: TechLogoName[];
   link?: { label: string; href: string };
   image?: string;
+  imageAlt?: string;
+  pixelArt?: boolean;
 };
 
 export const projects: Project[] = [
@@ -106,6 +114,8 @@ export const projects: Project[] = [
       'Conception et réalisation de la solution en équipe, en méthode agile',
     ],
     tech: ['PHP', 'SQL', 'Git'],
+    image: imgEcommerce,
+    imageAlt: 'Page d’accueil du site e-commerce Maison Rose : collection Prestige et bouton « Voir la boutique »',
   },
   {
     id: 'projet-besoin-client',
@@ -115,6 +125,8 @@ export const projects: Project[] = [
     description: "Développement d'une application répondant au besoin exprimé par un client.",
     highlights: ['Collecte des besoins en entretien', 'Conception de la solution en équipe'],
     tech: ['Java'],
+    image: imgBesoinClient,
+    imageAlt: 'Outil de modélisation : définition des tables à gauche et aperçu du schéma relationnel à droite',
   },
   {
     id: 'projet-bomberman',
@@ -123,14 +135,23 @@ export const projects: Project[] = [
     context: 'Projet de formation',
     description: 'Conception et développement d’un jeu vidéo de type Bomberman avec le moteur de jeu Godot.',
     tech: ['Godot'],
+    image: imgBomberman,
+    imageAlt: 'Partie de Bomberman : labyrinthe de murs de pierre et de briques sur de l’herbe',
+    pixelArt: true,
   },
   {
-    id: 'projet-jeu-de-la-vie',
-    category: 'Simulation',
-    title: 'Jeu de la vie',
+    id: 'projet-base-de-donnees',
+    category: 'Base de données',
+    title: "Exploitation d'une base de données",
     context: 'Projet de formation',
-    description:
-      "Implémentation de l'automate cellulaire de John Conway : une grille de cellules qui évolue à chaque génération selon des règles de voisinage.",
+    description: "Conception et exploitation d'une base de données pour la gestion commerciale d'une entreprise.",
+    highlights: [
+      'Modélisation du schéma conceptuel avec WinDesign',
+      'Clients, commandes, articles, catégories et tarifs',
+    ],
+    tech: ['SQL'],
+    image: imgBaseDeDonnees,
+    imageAlt: 'Modèle conceptuel réalisé avec WinDesign : client, commande, article, catégorie, contact et liste de prix',
   },
 ];
 
@@ -224,7 +245,6 @@ export const competences: Competence[] = [
     before: 'Des programmes qui fonctionnaient, sans me soucier de leur rapidité.',
     now: 'Je mesure ce qui ralentit une application et je le corrige.',
     proofs: [
-      { label: 'Jeu de la vie', href: '#projet-jeu-de-la-vie', comment: 'Calculer chaque génération d’une grande grille sans ralentissement.' },
       { label: 'Ce portfolio', href: portfolioRepo, comment: 'Chargement à la demande et animations allégées : une note de performance de 89/100 sur téléphone.' },
     ],
   },
@@ -251,6 +271,7 @@ export const competences: Competence[] = [
     proofs: [
       { label: 'Portail RH (stage)', href: '#experience-portail-rh', comment: 'Base de données des tickets, de la FAQ et des actualités.' },
       { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Produits, utilisateurs, paniers et commandes.' },
+      { label: 'Exploitation d’une base de données', href: '#projet-base-de-donnees', comment: 'Modèle conceptuel conçu avec WinDesign.' },
     ],
   },
   {

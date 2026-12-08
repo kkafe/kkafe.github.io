@@ -232,3 +232,11 @@
   --color-accent: #221f1a;
   --color-on-accent: #f1ece4;
 }
+
+/* Carrousel des projets : on fait défiler sans barre visible (flèches, clavier et doigt) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
