@@ -18,6 +18,9 @@ import ReactOriginal from 'devicons-react/icons/ReactOriginal';
 import VuejsOriginal from 'devicons-react/icons/VuejsOriginal';
 import AngularOriginal from 'devicons-react/icons/AngularOriginal';
 import SymfonyOriginal from 'devicons-react/icons/SymfonyOriginal';
+import DjangoPlain from 'devicons-react/icons/DjangoPlain';
+import DockerOriginal from 'devicons-react/icons/DockerOriginal';
+import MariadbOriginal from 'devicons-react/icons/MariadbOriginal';
 import MysqlOriginal from 'devicons-react/icons/MysqlOriginal';
 import GitOriginal from 'devicons-react/icons/GitOriginal';
 
@@ -58,6 +61,9 @@ const LOGOS = {
   Vue: VuejsOriginal,
   Angular: AngularOriginal,
   Symfony: SymfonyOriginal,
+  Django: DjangoPlain,
+  Docker: DockerOriginal,
+  MariaDB: MariadbOriginal,
   Git: GitOriginal,
   Oracle: OracleDatabase,
   MySQL: MysqlOriginal,

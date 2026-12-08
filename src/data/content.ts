@@ -4,7 +4,7 @@
  * le site se met à jour tout seul (npm run dev).
  */
 import imgEcommerce from '../assets/images/projects/ecommerce-maison-rose.webp';
-import imgBesoinClient from '../assets/images/projects/besoin-client-outil-modelisation.webp';
+import imgArbresAlgebriques from '../assets/images/projects/arbres-algebriques-schema-relationnel.webp';
 import imgBomberman from '../assets/images/projects/bomberman.webp';
 import imgBaseDeDonnees from '../assets/images/projects/base-de-donnees-windesign.webp';
 import type { TechLogoName } from '../components/TechLogo';
@@ -118,14 +118,22 @@ export const projects: Project[] = [
     imageAlt: 'Page d’accueil du site e-commerce Maison Rose : collection Prestige et bouton « Voir la boutique »',
   },
   {
-    id: 'projet-besoin-client',
-    category: 'Projet client',
-    title: "Implémentation d'un besoin client",
-    context: 'Projet en équipe',
-    description: "Développement d'une application répondant au besoin exprimé par un client.",
-    highlights: ['Collecte des besoins en entretien', 'Conception de la solution en équipe'],
-    tech: ['Java'],
-    image: imgBesoinClient,
+    id: 'projet-arbres-algebriques',
+    category: 'Application web',
+    title: 'Arbres algébriques',
+    context: 'Projet en équipe de cinq, pour un enseignant client, en cours',
+    description:
+      "Application web pour enseigner l'algèbre relationnelle aux étudiants de première année d'informatique : saisie d'un schéma relationnel, construction d'arbres et d'expressions algébriques, conversion en SQL et optimisation des requêtes.",
+    highlights: [
+      'Mon rôle : lier le schéma relationnel à l’arbre et à l’expression, pour vérifier les requêtes',
+      'Besoins recueillis auprès du client et traduits en user stories',
+      'Méthode Scrum : sprints, backlog, comptes rendus et cahier de recette',
+      'Base de données MariaDB : schémas relationnels, clés primaires et étrangères, requêtes sauvegardées',
+      'Algèbre relationnelle et conversion des requêtes en SQL',
+      'Interface React et React Flow, serveur Django en Python, le tout sous Docker',
+    ],
+    tech: ['React', 'JavaScript', 'Python', 'Django', 'SQL', 'MariaDB', 'Docker', 'Git'],
+    image: imgArbresAlgebriques,
     imageAlt: 'Outil de modélisation : définition des tables à gauche et aperçu du schéma relationnel à droite',
   },
   {
@@ -168,16 +176,16 @@ export const education: Step[] = [
 // Les outils avec un logo (voir components/TechLogo.tsx pour la liste des logos disponibles)
 export const toolGroups: { title: string; items: TechLogoName[] }[] = [
   { title: 'Langages', items: ['Java', 'Python', 'C++', 'TypeScript'] },
-  { title: 'Développement web', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'React', 'Vue', 'Angular', 'Symfony'] },
-  { title: 'Bases de données', items: ['SQL', 'PL/SQL', 'Cypher'] },
-  { title: 'Outils', items: ['Git', 'Oracle', 'MySQL', 'Neo4j', 'Godot', 'Vibe coding'] },
+  { title: 'Développement web', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'React', 'Vue', 'Angular', 'Symfony', 'Django'] },
+  { title: 'Bases de données', items: ['SQL', 'PL/SQL', 'Cypher', 'MariaDB'] },
+  { title: 'Outils', items: ['Git', 'Docker', 'Oracle', 'MySQL', 'Neo4j', 'Godot', 'Vibe coding'] },
 ];
 
 // Les compétences sans logo
 export const otherSkills = [
-  { title: 'Méthodes', items: ['Gestion de projet', 'Analyse des besoins', 'Travail en équipe'] },
+  { title: 'Méthodes', items: ['Gestion de projet', 'Méthode Scrum', 'Analyse des besoins', 'Travail en équipe'] },
   { title: 'Savoir-être', items: ['Communication', "Capacité d'adaptation", 'Autonomie'] },
-  { title: 'Autres', items: ['Économie', 'Français', 'Anglais'] },
+  { title: 'Autres', items: ['Algèbre relationnelle', 'Économie', 'Français', 'Anglais'] },
 ];
 
 /* ---------- Voyages ----------
@@ -234,6 +242,7 @@ export const competences: Competence[] = [
     proofs: [
       { label: 'Portail RH (stage)', href: '#experience-portail-rh', comment: 'Portail interne utilisé par les agents de l’Assemblée départementale.' },
       { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Produits, paniers et commandes, développés en équipe.' },
+      { label: 'Arbres algébriques', href: '#projet-arbres-algebriques', comment: 'Application web en React, avec un serveur Django, pour un enseignant.' },
       { label: 'Bomberman', href: '#projet-bomberman', comment: 'Un jeu vidéo complet, réalisé avec le moteur Godot.' },
     ],
   },
@@ -272,6 +281,7 @@ export const competences: Competence[] = [
       { label: 'Portail RH (stage)', href: '#experience-portail-rh', comment: 'Base de données des tickets, de la FAQ et des actualités.' },
       { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Produits, utilisateurs, paniers et commandes.' },
       { label: 'Exploitation d’une base de données', href: '#projet-base-de-donnees', comment: 'Modèle conceptuel conçu avec WinDesign.' },
+      { label: 'Arbres algébriques', href: '#projet-arbres-algebriques', comment: 'Base MariaDB des schémas relationnels (clés primaires et étrangères) et des requêtes, algèbre relationnelle et SQL.' },
     ],
   },
   {
@@ -282,7 +292,7 @@ export const competences: Competence[] = [
     before: 'Suivre un sujet déjà défini par les enseignants.',
     now: 'Je recueille moi-même les besoins en entretien et je les transforme en solution.',
     proofs: [
-      { label: 'Besoin client', href: '#projet-besoin-client', comment: 'Besoins recueillis en entretien avec le client.' },
+      { label: 'Arbres algébriques', href: '#projet-arbres-algebriques', comment: 'Besoins de l’enseignant client traduits en user stories et menés en sprints.' },
       { label: 'Portail RH (stage)', href: '#experience-portail-rh', comment: 'Analyse des besoins des utilisateurs du service RH.' },
       { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Besoins du client analysés avant de concevoir la solution.' },
     ],
@@ -296,7 +306,7 @@ export const competences: Competence[] = [
     now: 'Des projets en équipe pour de vrais clients, et le travail au sein d’une entreprise.',
     proofs: [
       { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Projet mené en équipe pour un client.' },
-      { label: 'Besoin client', href: '#projet-besoin-client', comment: 'Solution conçue en équipe avec le client.' },
+      { label: 'Arbres algébriques', href: '#projet-arbres-algebriques', comment: 'Équipe de cinq en méthode Scrum, avec un Scrum Master et un Product Owner.' },
       { label: 'Sogéa', href: '#experience-sogea', comment: 'Travail en équipe et en autonomie.' },
     ],
   },

@@ -40,7 +40,7 @@ export const skillCards: Record<TechLogoName, Card> = {
       { label: 'Auteur', value: 'Guido van Rossum' },
       { label: 'Usages', value: 'Scripts, données, IA' },
     ],
-    usage: 'Algorithmique et scripts en BUT Informatique.',
+    usage: 'Algorithmique et scripts, puis le serveur Django du projet Arbres algébriques.',
   },
   'C++': {
     kind: 'Langage de programmation',
@@ -100,7 +100,7 @@ export const skillCards: Record<TechLogoName, Card> = {
       { label: 'Origine', value: 'IBM' },
       { label: 'Outil utilisé', value: 'MySQL' },
     ],
-    usage: 'Gestion de la base de données du portail RH pendant mon stage.',
+    usage: 'Gestion de la base de données du portail RH pendant mon stage, et conversion de l’algèbre relationnelle en SQL dans le projet Arbres algébriques.',
   },
   'PL/SQL': {
     kind: 'Langage procédural',
@@ -191,6 +191,36 @@ export const skillCards: Record<TechLogoName, Card> = {
       { label: 'Langage', value: 'SQL, PL/SQL' },
     ],
     usage: 'Bases de données en BUT Informatique, avec SQL Developer.',
+  },
+  Django: {
+    kind: 'Framework Python',
+    summary: 'Framework web en Python pour construire la partie serveur d’une application et ses API.',
+    facts: [
+      { label: 'Créé en', value: '2005' },
+      { label: 'Langage', value: 'Python' },
+      { label: 'Rôle', value: 'Côté serveur' },
+    ],
+    usage: 'Partie serveur de l’application Arbres algébriques, avec Django REST Framework.',
+  },
+  Docker: {
+    kind: 'Conteneurs',
+    summary: 'Outil qui fait tourner chaque partie d’une application dans un conteneur, identique sur tous les ordinateurs.',
+    facts: [
+      { label: 'Créé en', value: '2013' },
+      { label: 'Licence', value: 'Open source' },
+      { label: 'Rôle', value: 'Environnement' },
+    ],
+    usage: 'Environnement de développement de l’application Arbres algébriques : interface, serveur et base de données.',
+  },
+  MariaDB: {
+    kind: 'Base de données',
+    summary: 'Base de données relationnelle open source, issue de MySQL.',
+    facts: [
+      { label: 'Créé en', value: '2009' },
+      { label: 'Licence', value: 'Open source' },
+      { label: 'Langage', value: 'SQL' },
+    ],
+    usage: 'Base de données de l’application Arbres algébriques : schémas relationnels, clés primaires et étrangères, requêtes sauvegardées.',
   },
   MySQL: {
     kind: 'Base de données',
