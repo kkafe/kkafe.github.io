@@ -120,7 +120,7 @@ export const projects: Project[] = [
   {
     id: 'projet-arbres-algebriques',
     category: 'Application web',
-    title: 'Arbres algébriques',
+    title: "Implémentation d'un besoin client",
     context: 'Projet en équipe de cinq, pour un enseignant client, en cours',
     description:
       "Application web pour enseigner l'algèbre relationnelle aux étudiants de première année d'informatique : saisie d'un schéma relationnel, construction d'arbres et d'expressions algébriques, conversion en SQL et optimisation des requêtes.",
@@ -242,7 +242,7 @@ export const competences: Competence[] = [
     proofs: [
       { label: 'Portail RH (stage)', href: '#experience-portail-rh', comment: 'Portail interne utilisé par les agents de l’Assemblée départementale.' },
       { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Produits, paniers et commandes, développés en équipe.' },
-      { label: 'Arbres algébriques', href: '#projet-arbres-algebriques', comment: 'Application web en React, avec un serveur Django, pour un enseignant.' },
+      { label: 'Implémentation d’un besoin client', href: '#projet-arbres-algebriques', comment: 'Application web en React, avec un serveur Django, pour un enseignant.' },
       { label: 'Bomberman', href: '#projet-bomberman', comment: 'Un jeu vidéo complet, réalisé avec le moteur Godot.' },
     ],
   },
@@ -281,7 +281,7 @@ export const competences: Competence[] = [
       { label: 'Portail RH (stage)', href: '#experience-portail-rh', comment: 'Base de données des tickets, de la FAQ et des actualités.' },
       { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Produits, utilisateurs, paniers et commandes.' },
       { label: 'Exploitation d’une base de données', href: '#projet-base-de-donnees', comment: 'Modèle conceptuel conçu avec WinDesign.' },
-      { label: 'Arbres algébriques', href: '#projet-arbres-algebriques', comment: 'Base MariaDB des schémas relationnels (clés primaires et étrangères) et des requêtes, algèbre relationnelle et SQL.' },
+      { label: 'Implémentation d’un besoin client', href: '#projet-arbres-algebriques', comment: 'Base MariaDB des schémas relationnels (clés primaires et étrangères) et des requêtes, algèbre relationnelle et SQL.' },
     ],
   },
   {
@@ -292,7 +292,7 @@ export const competences: Competence[] = [
     before: 'Suivre un sujet déjà défini par les enseignants.',
     now: 'Je recueille moi-même les besoins en entretien et je les transforme en solution.',
     proofs: [
-      { label: 'Arbres algébriques', href: '#projet-arbres-algebriques', comment: 'Besoins de l’enseignant client traduits en user stories et menés en sprints.' },
+      { label: 'Implémentation d’un besoin client', href: '#projet-arbres-algebriques', comment: 'Besoins de l’enseignant client traduits en user stories et menés en sprints.' },
       { label: 'Portail RH (stage)', href: '#experience-portail-rh', comment: 'Analyse des besoins des utilisateurs du service RH.' },
       { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Besoins du client analysés avant de concevoir la solution.' },
     ],
@@ -306,7 +306,7 @@ export const competences: Competence[] = [
     now: 'Des projets en équipe pour de vrais clients, et le travail au sein d’une entreprise.',
     proofs: [
       { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Projet mené en équipe pour un client.' },
-      { label: 'Arbres algébriques', href: '#projet-arbres-algebriques', comment: 'Équipe de cinq en méthode Scrum, avec un Scrum Master et un Product Owner.' },
+      { label: 'Implémentation d’un besoin client', href: '#projet-arbres-algebriques', comment: 'Équipe de cinq en méthode Scrum, avec un Scrum Master et un Product Owner.' },
       { label: 'Sogéa', href: '#experience-sogea', comment: 'Travail en équipe et en autonomie.' },
     ],
   },

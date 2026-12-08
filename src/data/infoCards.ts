@@ -40,7 +40,7 @@ export const skillCards: Record<TechLogoName, Card> = {
       { label: 'Auteur', value: 'Guido van Rossum' },
       { label: 'Usages', value: 'Scripts, données, IA' },
     ],
-    usage: 'Algorithmique et scripts, puis le serveur Django du projet Arbres algébriques.',
+    usage: 'Algorithmique et scripts, puis le serveur Django du projet Implémentation d’un besoin client.',
   },
   'C++': {
     kind: 'Langage de programmation',
@@ -100,7 +100,7 @@ export const skillCards: Record<TechLogoName, Card> = {
       { label: 'Origine', value: 'IBM' },
       { label: 'Outil utilisé', value: 'MySQL' },
     ],
-    usage: 'Gestion de la base de données du portail RH pendant mon stage, et conversion de l’algèbre relationnelle en SQL dans le projet Arbres algébriques.',
+    usage: 'Gestion de la base de données du portail RH pendant mon stage, et conversion de l’algèbre relationnelle en SQL dans le projet Implémentation d’un besoin client.',
   },
   'PL/SQL': {
     kind: 'Langage procédural',
@@ -200,7 +200,7 @@ export const skillCards: Record<TechLogoName, Card> = {
       { label: 'Langage', value: 'Python' },
       { label: 'Rôle', value: 'Côté serveur' },
     ],
-    usage: 'Partie serveur de l’application Arbres algébriques, avec Django REST Framework.',
+    usage: 'Partie serveur de l’application d’algèbre relationnelle (projet Implémentation d’un besoin client), avec Django REST Framework.',
   },
   Docker: {
     kind: 'Conteneurs',
@@ -210,7 +210,7 @@ export const skillCards: Record<TechLogoName, Card> = {
       { label: 'Licence', value: 'Open source' },
       { label: 'Rôle', value: 'Environnement' },
     ],
-    usage: 'Environnement de développement de l’application Arbres algébriques : interface, serveur et base de données.',
+    usage: 'Environnement de développement de l’application d’algèbre relationnelle (projet Implémentation d’un besoin client) : interface, serveur et base de données.',
   },
   MariaDB: {
     kind: 'Base de données',
@@ -220,7 +220,7 @@ export const skillCards: Record<TechLogoName, Card> = {
       { label: 'Licence', value: 'Open source' },
       { label: 'Langage', value: 'SQL' },
     ],
-    usage: 'Base de données de l’application Arbres algébriques : schémas relationnels, clés primaires et étrangères, requêtes sauvegardées.',
+    usage: 'Base de données de l’application d’algèbre relationnelle (projet Implémentation d’un besoin client) : schémas relationnels, clés primaires et étrangères, requêtes sauvegardées.',
   },
   MySQL: {
     kind: 'Base de données',
