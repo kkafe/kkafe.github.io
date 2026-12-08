@@ -80,7 +80,7 @@ export const skillCards: Record<TechLogoName, Card> = {
       { label: 'Auteur', value: 'Rasmus Lerdorf' },
       { label: 'Rôle', value: 'Logique côté serveur' },
     ],
-    usage: 'Développement côté serveur de mes applications web.',
+    usage: 'Développement côté serveur de mes applications web, dont le site e-commerce Maison Rose et le portail RH de mon stage.',
   },
   JavaScript: {
     kind: 'Langage de programmation',
@@ -230,7 +230,7 @@ export const skillCards: Record<TechLogoName, Card> = {
       { label: 'Licence', value: 'Open source' },
       { label: 'Langage', value: 'SQL' },
     ],
-    usage: 'Base de données du portail RH réalisé en stage.',
+    usage: 'Base de données du portail RH réalisé en stage, et du site e-commerce Maison Rose : 18 tables, triggers et procédures stockées.',
   },
   Neo4j: {
     kind: 'Base de données',

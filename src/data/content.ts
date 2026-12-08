@@ -106,14 +106,17 @@ export const projects: Project[] = [
     id: 'projet-ecommerce',
     category: 'Application web',
     title: 'Site e-commerce',
-    context: 'Projet en équipe, pour un client',
-    description: "Conception et développement d'une application e-commerce complète.",
+    context: 'Projet en équipe de cinq, pour un client',
+    description:
+      'Maison Rose, une boutique de mode en ligne : catalogue par catégories, recherche, panier, commandes, compte client, avis, favoris, programme de fidélité, factures PDF et espace administrateur.',
     highlights: [
-      'Gestion des produits, des utilisateurs, des paniers et des commandes',
-      'Recueil et analyse des besoins du client lors d’entretiens',
-      'Conception et réalisation de la solution en équipe, en méthode agile',
+      'Mon rôle : Scrum Master au premier sprint, puis développeur',
+      'Conception de la base de données MySQL : diagramme de classes, schéma relationnel de 18 tables, triggers et procédures stockées',
+      'Charte graphique, diagramme d’états et schéma d’enchaînement des pages',
+      'Méthode Scrum en trois sprints : user stories, revues avec le client, comptes rendus et cahier de recettes',
+      'Site en PHP avec requêtes préparées, mis en ligne avec sa base de données',
     ],
-    tech: ['PHP', 'SQL', 'Git'],
+    tech: ['PHP', 'HTML', 'CSS', 'JavaScript', 'SQL', 'MySQL', 'Git'],
     image: imgEcommerce,
     imageAlt: 'Page d’accueil du site e-commerce Maison Rose : collection Prestige et bouton « Voir la boutique »',
   },
@@ -241,7 +244,7 @@ export const competences: Competence[] = [
     now: 'Des applications web complètes, de l’interface à la base de données, utilisées par de vrais utilisateurs.',
     proofs: [
       { label: 'Portail RH (stage)', href: '#experience-portail-rh', comment: 'Portail interne utilisé par les agents de l’Assemblée départementale.' },
-      { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Produits, paniers et commandes, développés en équipe.' },
+      { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Boutique en ligne complète en PHP : catalogue, panier, commandes et espace administrateur.' },
       { label: 'Implémentation d’un besoin client', href: '#projet-arbres-algebriques', comment: 'Application web en React, avec un serveur Django, pour un enseignant.' },
       { label: 'Bomberman', href: '#projet-bomberman', comment: 'Un jeu vidéo complet, réalisé avec le moteur Godot.' },
     ],
@@ -279,7 +282,7 @@ export const competences: Competence[] = [
     now: 'Je conçois une base complète, du schéma aux requêtes, en SQL comme avec Neo4j.',
     proofs: [
       { label: 'Portail RH (stage)', href: '#experience-portail-rh', comment: 'Base de données des tickets, de la FAQ et des actualités.' },
-      { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Produits, utilisateurs, paniers et commandes.' },
+      { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Base MySQL de 18 tables, avec triggers et procédures stockées (fidélité, stock).' },
       { label: 'Exploitation d’une base de données', href: '#projet-base-de-donnees', comment: 'Modèle conceptuel conçu avec WinDesign.' },
       { label: 'Implémentation d’un besoin client', href: '#projet-arbres-algebriques', comment: 'Base MariaDB des schémas relationnels (clés primaires et étrangères) et des requêtes, algèbre relationnelle et SQL.' },
     ],
@@ -294,7 +297,7 @@ export const competences: Competence[] = [
     proofs: [
       { label: 'Implémentation d’un besoin client', href: '#projet-arbres-algebriques', comment: 'Besoins de l’enseignant client traduits en user stories et menés en sprints.' },
       { label: 'Portail RH (stage)', href: '#experience-portail-rh', comment: 'Analyse des besoins des utilisateurs du service RH.' },
-      { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Besoins du client analysés avant de concevoir la solution.' },
+      { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Scrum Master au premier sprint : user stories, revues avec le client et comptes rendus.' },
     ],
   },
   {
@@ -305,7 +308,7 @@ export const competences: Competence[] = [
     before: 'Des travaux de groupe entre étudiants.',
     now: 'Des projets en équipe pour de vrais clients, et le travail au sein d’une entreprise.',
     proofs: [
-      { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Projet mené en équipe pour un client.' },
+      { label: 'Site e-commerce', href: '#projet-ecommerce', comment: 'Équipe de cinq, trois sprints en méthode Scrum, charte graphique conçue à plusieurs.' },
       { label: 'Implémentation d’un besoin client', href: '#projet-arbres-algebriques', comment: 'Équipe de cinq en méthode Scrum, avec un Scrum Master et un Product Owner.' },
       { label: 'Sogéa', href: '#experience-sogea', comment: 'Travail en équipe et en autonomie.' },
     ],
