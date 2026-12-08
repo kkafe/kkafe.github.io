@@ -1,7 +1,7 @@
 /*
- * Projets réalisés, présentés en carrousel.
- * Ordinateur : deux projets visibles à la fois ; téléphone : un projet, on fait glisser du doigt.
- * Les flèches, le clavier et le glissement font défiler les projets ; un clic sur une capture l'agrandit.
+ * Projets réalisés, présentés en carrousel : le projet actif au centre, les deux voisins en retrait sur les côtés.
+ * On change de projet avec les flèches, les points, le clavier, un glissement du doigt ou un clic sur une carte du fond.
+ * Un clic sur une capture l'agrandit.
  */
 import { m } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -116,103 +116,139 @@ function Lightbox({ project, onClose }: { project: Project | null; onClose: () =
 }
 
 export default function Projects() {
-  const track = useRef<HTMLUListElement>(null);
-  const [index, setIndex] = useState(0);
-  const [perView, setPerView] = useState(1);
+  const n = projects.length;
+  const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState<Project | null>(null);
-  const last = Math.max(0, projects.length - perView);
+  const swipeX = useRef<number | null>(null);
 
-  // Position actuelle, recalculée quand on fait défiler (doigt, souris, flèches ou lien vers un projet)
+  const go = useCallback((i: number) => setActive(((i % n) + n) % n), [n]);
+
+  // Un lien « #projet-… » (depuis une compétence) amène ce projet au centre
   useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const item = el.firstElementChild as HTMLElement | null;
-        if (!item) return;
-        const step = item.offsetWidth + parseFloat(getComputedStyle(el).columnGap || '0');
-        setPerView(Math.max(1, Math.round((el.clientWidth + 1) / step)));
-        setIndex(Math.round(el.scrollLeft / step));
-      });
+    const fromHash = () => {
+      const i = projects.findIndex((p) => `#${p.id}` === location.hash);
+      if (i >= 0) setActive(i);
     };
-    update();
-    el.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      el.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-      cancelAnimationFrame(frame);
-    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
   }, []);
 
-  const goTo = useCallback((i: number) => {
-    const el = track.current;
-    const item = el?.children[Math.max(0, i)] as HTMLElement | undefined;
-    if (el && item) el.scrollTo({ left: item.offsetLeft - (el.firstElementChild as HTMLElement).offsetLeft, behavior: 'smooth' });
-  }, []);
+  /** Place de chaque carte : 0 au centre, -1 à gauche, 1 à droite, au-delà cachée derrière. */
+  const offsetOf = (i: number) => {
+    let d = i - active;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    return d;
+  };
+
+  const arrow =
+    'absolute top-1/2 z-20 hidden size-12 md:grid -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-line bg-surface shadow-[0_8px_24px_-12px_rgba(31,28,24,0.35)] transition-[border-color,transform] duration-200 hover:border-ink/30 active:scale-[0.96]';
 
   return (
-    <section id="projets" data-mood="projets" aria-labelledby="projets-title" className="mood-panel">
+    <section id="projets" data-mood="projets" aria-labelledby="projets-title" className="mood-panel overflow-x-clip">
       <div className="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 md:py-32">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeader
-            id="projets-title"
-            label="Projets"
-            title="Projets réalisés"
-            intro="Des projets réalisés pendant ma formation : des applications menées en équipe pour des clients, une base de données et un jeu vidéo. Cliquez sur une capture pour l’agrandir."
-          />
-          <div className="flex items-center gap-3">
-            <p className="min-w-[3.5rem] text-center text-[0.95rem] text-muted tabular-nums" aria-live="polite">
-              {Math.min(index + 1, projects.length)} / {projects.length}
-            </p>
-            <button
-              type="button"
-              onClick={() => goTo(index - 1)}
-              disabled={index <= 0}
-              aria-controls="projets-liste"
-              aria-label="Projet précédent"
-              className="grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-surface transition-[border-color,opacity] duration-200 hover:border-ink/30 active:scale-[0.96] disabled:cursor-default disabled:opacity-40"
-            >
-              <Chevron dir="left" />
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo(index + 1)}
-              disabled={index >= last}
-              aria-controls="projets-liste"
-              aria-label="Projet suivant"
-              className="grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-surface transition-[border-color,opacity] duration-200 hover:border-ink/30 active:scale-[0.96] disabled:cursor-default disabled:opacity-40"
-            >
-              <Chevron dir="right" />
-            </button>
-          </div>
-        </div>
+        <SectionHeader
+          id="projets-title"
+          label="Projets"
+          title="Projets réalisés"
+          intro="Des projets réalisés pendant ma formation : des applications menées en équipe pour des clients, une base de données et un jeu vidéo. Cliquez sur une capture pour l’agrandir."
+        />
 
-        <m.div variants={fadeUp} initial="hidden" whileInView="show" viewport={inView} className="mt-12" role="region" aria-roledescription="carrousel" aria-label="Projets réalisés">
-          <ul
-            ref={track}
-            id="projets-liste"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
-              if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
-            }}
-            className="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          >
-            {projects.map((p, i) => (
-              <li
-                key={p.id}
-                aria-roledescription="diapositive"
-                aria-label={`${i + 1} sur ${projects.length} : ${p.title}`}
-                className="w-[88%] shrink-0 snap-start sm:w-[70%] lg:w-[calc(50%-12px)]"
-              >
-                <ProjectCard p={p} onZoom={setZoom} />
-              </li>
-            ))}
-          </ul>
+        <m.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={inView}
+          role="region"
+          aria-roledescription="carrousel"
+          aria-label="Projets réalisés"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+          }}
+          onPointerDown={(e) => { swipeX.current = e.clientX; }}
+          onPointerUp={(e) => {
+            if (swipeX.current === null) return;
+            const dx = e.clientX - swipeX.current;
+            swipeX.current = null;
+            if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1));
+          }}
+          className="relative mt-14 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent"
+        >
+          {/* Toutes les cartes sont empilées au même endroit ; leur place dépend de leur écart avec le projet actif */}
+          <div className="grid touch-pan-y [--peek:74%] [--side-opacity:0.3] md:[--peek:62%] md:[--side-opacity:0.45] [&>*]:[grid-area:1/1]">
+            {projects.map((p, i) => {
+              const d = offsetOf(i);
+              const center = d === 0;
+              const side = Math.abs(d) === 1;
+              return (
+                <div
+                  key={p.id}
+                  aria-roledescription="diapositive"
+                  aria-label={`${i + 1} sur ${n} : ${p.title}`}
+                  aria-hidden={!center}
+                  inert={!center}
+                  style={{
+                    transform: `translateX(calc(${d} * var(--peek))) scale(${center ? 1 : side ? 0.8 : 0.65})`,
+                    opacity: center ? 1 : side ? 'var(--side-opacity)' : 0,
+                    zIndex: center ? 10 : side ? 5 : 1,
+                  }}
+                  className={`mx-auto w-[86%] max-w-[40rem] self-center rounded-2xl transition-[transform,opacity,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-150 ${
+                    center ? 'shadow-[0_30px_60px_-36px_rgba(31,28,24,0.45)]' : ''
+                  }`}
+                >
+                  <ProjectCard p={p} onZoom={setZoom} />
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Un clic sur une carte du fond l'amène au centre */}
+          {[-1, 1].map((d) => (
+            <button
+              key={d}
+              type="button"
+              tabIndex={-1}
+              aria-hidden
+              onClick={() => go(active + d)}
+              className={`absolute inset-y-0 z-[6] hidden w-[18%] cursor-pointer md:block ${d < 0 ? 'left-0' : 'right-0'}`}
+            />
+          ))}
+
+          <button type="button" onClick={() => go(active - 1)} aria-label="Projet précédent" className={`${arrow} left-0 md:left-[6%]`}>
+            <Chevron dir="left" />
+          </button>
+          <button type="button" onClick={() => go(active + 1)} aria-label="Projet suivant" className={`${arrow} right-0 md:right-[6%]`}>
+            <Chevron dir="right" />
+          </button>
         </m.div>
+
+        {/* Points de position (et flèches sur téléphone) */}
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <button type="button" onClick={() => go(active - 1)} aria-label="Projet précédent" className="mr-2 grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-surface active:scale-[0.96] md:hidden">
+            <Chevron dir="left" />
+          </button>
+          {projects.map((p, i) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={`Voir le projet ${p.title}`}
+              aria-current={i === active}
+              className="grid size-6 cursor-pointer place-items-center"
+            >
+              <span className={`block h-2 rounded-full transition-[width,background-color] duration-300 ${i === active ? 'w-6 bg-accent' : 'w-2 bg-ink/25'}`} />
+            </button>
+          ))}
+          <button type="button" onClick={() => go(active + 1)} aria-label="Projet suivant" className="ml-2 grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-surface active:scale-[0.96] md:hidden">
+            <Chevron dir="right" />
+          </button>
+          <p className="sr-only" aria-live="polite">
+            Projet {active + 1} sur {n} : {projects[active].title}
+          </p>
+        </div>
       </div>
       <Lightbox project={zoom} onClose={() => setZoom(null)} />
     </section>
