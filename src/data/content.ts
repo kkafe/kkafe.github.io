@@ -171,10 +171,11 @@ export const projects: Project[] = [
     id: 'projet-portfolio',
     category: 'Site web',
     title: 'Ce portfolio',
-    context: 'Projet personnel',
+    context: 'Projet personnel, en vibe coding',
     description:
-      'Le site que vous visitez : conçu et développé de A à Z pour présenter mon parcours, mes projets et mes compétences, avec un design revu et vérifié par une relecture de design.',
+      'Le site que vous visitez, réalisé en vibe coding : je décris ce que je veux à une IA (Claude), qui écrit le code, puis je relis, teste et corrige chaque étape. Il présente mon parcours, mes projets et mes compétences.',
     highlights: [
+      'Développé en vibe coding avec Claude : je pilote les choix (contenu, design, structure) et je vérifie le code produit',
       'Interface en React et TypeScript, styles avec Tailwind CSS',
       'Liens dans les deux sens entre chaque projet et les compétences qu’il prouve',
       'Chargement à la demande et animations allégées : note de performance de 89/100 sur téléphone',
