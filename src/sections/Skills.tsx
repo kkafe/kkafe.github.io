@@ -14,7 +14,7 @@ export default function Skills() {
   return (
     <section id="competences" data-mood="competences" aria-labelledby="skills-title" className="mood-panel">
       <div className="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 md:py-32">
-        <SectionHeader id="skills-title" label="Compétences" title="Mes compétences" intro="Ce que je sais faire, comment j’ai progressé depuis ma première année, et les projets qui le prouvent. Survolez une compétence pour la découvrir." />
+        <SectionHeader id="skills-title" label="Compétences" title="Mes compétences" intro="Ce que je sais faire, comment j’ai progressé depuis ma première année, et les projets qui le prouvent. Survolez ou touchez une compétence pour la découvrir." />
 
         <div className="mt-14">
           <SkillsAccordion />

@@ -19,7 +19,7 @@ export default function SectionHeader({ id, title, intro }: { id: string; label?
         {title}
       </m.h2>
       {intro && (
-        <m.p variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } } }} className="mt-4 text-[1.1rem] text-muted">
+        <m.p variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } } }} className="mt-4 max-w-[34rem] text-[1.1rem] text-muted">
           {intro}
         </m.p>
       )}

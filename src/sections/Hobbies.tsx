@@ -185,7 +185,7 @@ export default function Hobbies() {
   return (
     <section id="loisirs" data-mood={MOODS[tab]} aria-labelledby="loisirs-title" className="mood-panel">
       <div className="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 md:py-32">
-        <SectionHeader id="loisirs-title" label="Centres d'intérêt" title="Loisirs" intro="Ce qui m’anime en dehors du code." />
+        <SectionHeader id="loisirs-title" label="Centres d’intérêt" title="Loisirs" intro="Ce qui m’anime en dehors du code." />
 
         {/* Onglets */}
         <m.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={inView} transition={{ duration: 0.6, ease }}>

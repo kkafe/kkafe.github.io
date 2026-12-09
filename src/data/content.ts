@@ -36,12 +36,12 @@ export const nav = [
 
 // Le paragraphe d'accroche de l'accueil
 export const intro =
-  "Étudiant en troisième année de BUT Informatique à l'IUT de Blagnac, je conçois et développe des applications web et des bases de données, de l'analyse des besoins jusqu'à la mise en œuvre.";
+  "Étudiant en troisième année de BUT Informatique à l’IUT de Blagnac, je conçois et développe des applications web et des bases de données, de l’analyse des besoins jusqu’à la mise en œuvre.";
 
 export const about = {
   paragraphs: [
-    "Mon approche part toujours du besoin des utilisateurs. Je mène des entretiens pour recueillir leurs attentes, je conçois la solution en équipe, puis je la développe, de l'interface web jusqu'à la base de données.",
-    "Dans le cadre de ma formation, j'ai également réalisé des projets qui m'ont permis d'explorer d'autres domaines, notamment un jeu de type Bomberman avec le moteur Godot et la conception d'une base de données.",
+    "Mon approche part toujours du besoin des utilisateurs. Je mène des entretiens pour recueillir leurs attentes, je conçois la solution en équipe, puis je la développe, de l’interface web jusqu’à la base de données.",
+    "Dans le cadre de ma formation, j’ai également réalisé des projets qui m’ont permis d’explorer d’autres domaines, notamment un jeu de type Bomberman avec le moteur Godot et la conception d’une base de données.",
   ],
   facts: [
     { label: 'Formation', value: 'BUT Informatique', detail: 'IUT de Blagnac, 2024–2027' },
@@ -59,11 +59,11 @@ export const experiences: Job[] = [
   {
     id: 'experience-portail-rh',
     role: 'Développeur web',
-    company: 'Assemblée Départementale de Mayotte',
+    company: 'Assemblée départementale de Mayotte',
     type: 'Stage',
     tech: ['PHP', 'SQL', 'Git'],
     points: [
-      "Développement d'un portail web interne de gestion des ressources humaines regroupant une FAQ RH, les actualités RH et un système de tickets d'assistance.",
+      "Développement d’un portail web interne de gestion des ressources humaines regroupant une FAQ RH, les actualités RH et un système de tickets d’assistance.",
       'Analyse des besoins des utilisateurs et gestion de la base de données.',
       'Organisation du travail en méthode agile.',
     ],
@@ -72,10 +72,10 @@ export const experiences: Job[] = [
     id: 'experience-sogea',
     role: 'Assistant informatique',
     company: 'Sogéa',
-    type: "Emploi d'été",
+    type: "Emploi d’été",
     points: [
-      "Mise à jour de l'inventaire du matériel et des logiciels informatiques.",
-      "Développement de compétences en organisation, en autonomie et en travail d'équipe.",
+      "Mise à jour de l’inventaire du matériel et des logiciels informatiques.",
+      "Développement de compétences en organisation, en autonomie et en travail d’équipe.",
     ],
   },
 ];
@@ -124,14 +124,14 @@ export const projects: Project[] = [
   {
     id: 'projet-arbres-algebriques',
     category: 'Application web',
-    title: "Implémentation d'un besoin client",
+    title: "Implémentation d’un besoin client",
     context: 'Projet en équipe de cinq, pour un enseignant client, en cours',
     description:
-      "Application web pour enseigner l'algèbre relationnelle aux étudiants de première année d'informatique : saisie d'un schéma relationnel, construction d'arbres et d'expressions algébriques, conversion en SQL et optimisation des requêtes.",
+      "Application web pour enseigner l’algèbre relationnelle aux étudiants de première année d’informatique : saisie d’un schéma relationnel, construction d’arbres et d’expressions algébriques, conversion en SQL et optimisation des requêtes.",
     highlights: [
       'Mon rôle : lier le schéma relationnel à l’arbre et à l’expression, pour vérifier les requêtes',
       'Besoins recueillis auprès du client et traduits en user stories',
-      'Méthode Scrum : sprints, backlog, comptes rendus et cahier de recette',
+      'Méthode Scrum : sprints, backlog, comptes rendus et cahier de recettes',
       'Base de données MariaDB : schémas relationnels, clés primaires et étrangères, requêtes sauvegardées',
       'Algèbre relationnelle et conversion des requêtes en SQL',
       'Interface React et React Flow, serveur Django en Python, le tout sous Docker',
@@ -154,9 +154,9 @@ export const projects: Project[] = [
   {
     id: 'projet-base-de-donnees',
     category: 'Base de données',
-    title: "Exploitation d'une base de données",
+    title: "Exploitation d’une base de données",
     context: 'Projet de formation',
-    description: "Conception et exploitation d'une base de données pour la gestion commerciale d'une entreprise.",
+    description: "Conception et exploitation d’une base de données pour la gestion commerciale d’une entreprise.",
     highlights: [
       'Modélisation du schéma conceptuel avec WinDesign',
       'Clients, commandes, articles, catégories et tarifs',
@@ -205,7 +205,7 @@ export const toolGroups: { title: string; items: TechLogoName[] }[] = [
 // Les compétences sans logo
 export const otherSkills = [
   { title: 'Méthodes', items: ['Gestion de projet', 'Méthode Scrum', 'Analyse des besoins', 'Travail en équipe'] },
-  { title: 'Savoir-être', items: ['Communication', "Capacité d'adaptation", 'Autonomie'] },
+  { title: 'Savoir-être', items: ['Communication', "Capacité d’adaptation", 'Autonomie'] },
   { title: 'Autres', items: ['Algèbre relationnelle', 'Économie', 'Français', 'Anglais'] },
 ];
 

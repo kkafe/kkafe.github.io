@@ -45,7 +45,7 @@ export default function Contact() {
               <AnimatePresence mode="wait" initial={false}>
                 <m.span key={copied ? 'ok' : 'copy'} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2, ease }} className="inline-flex items-center gap-2">
                   {copied ? <CheckIcon /> : <CopyIcon />}
-                  {copied ? 'Adresse copiée' : "Copier l'adresse"}
+                  {copied ? 'Adresse copiée' : "Copier l’adresse"}
                 </m.span>
               </AnimatePresence>
             </button>

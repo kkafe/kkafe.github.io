@@ -319,7 +319,7 @@ export const countryCards: Record<string, Card> = {
       { label: 'Langues', value: 'Français, shimaoré' },
       { label: 'Monnaie', value: 'Euro' },
     ],
-    usage: 'Stage à l’Assemblée Départementale et engagement au Conseil Municipal des Jeunes de Mamoudzou.',
+    usage: 'Stage à l’Assemblée départementale et engagement au Conseil Municipal des Jeunes de Mamoudzou.',
   },
   Comores: {
     photo: {
