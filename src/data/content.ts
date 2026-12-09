@@ -102,8 +102,6 @@ export type Project = {
   pixelArt?: boolean;
 };
 
-const portfolioRepo = 'https://github.com/kkafe/kkafe.github.io';
-
 export const projects: Project[] = [
   {
     id: 'projet-ecommerce',
@@ -181,7 +179,6 @@ export const projects: Project[] = [
       'Mis en ligne automatiquement sur GitHub Pages à chaque modification du code',
     ],
     tech: ['React', 'TypeScript', 'CSS', 'Git', 'Vibe coding'],
-    link: { label: 'Voir le code', href: portfolioRepo },
     image: imgPortfolio,
     imageAlt: 'Page d’accueil du portfolio : nom, intitulé « Stagiaire développeur », boutons et photo de profil',
   },
