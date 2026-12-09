@@ -63,7 +63,7 @@ function ProjectCard({ p, onZoom }: { p: Project; onZoom: (p: Project) => void }
               ))}
             </span>
             {p.link && (
-              <a href={p.link.href} className="inline-flex items-center gap-1.5 font-medium text-accent">
+              <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1.5 self-end font-medium whitespace-nowrap text-accent">
                 {p.link.label} <ArrowIcon />
               </a>
             )}
@@ -152,7 +152,7 @@ export default function Projects() {
           id="projets-title"
           label="Projets"
           title="Projets réalisés"
-          intro="Des projets réalisés pendant ma formation : des applications menées en équipe pour des clients, une base de données et un jeu vidéo. Cliquez sur une capture pour l’agrandir."
+          intro="Des projets réalisés pendant ma formation, et ce portfolio : des applications menées en équipe pour des clients, une base de données et un jeu vidéo. Cliquez sur une capture pour l’agrandir."
         />
 
         <m.div

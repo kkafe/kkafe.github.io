@@ -7,6 +7,7 @@ import imgEcommerce from '../assets/images/projects/ecommerce-maison-rose.webp';
 import imgArbresAlgebriques from '../assets/images/projects/arbres-algebriques-schema-relationnel.webp';
 import imgBomberman from '../assets/images/projects/bomberman.webp';
 import imgBaseDeDonnees from '../assets/images/projects/base-de-donnees-windesign.webp';
+import imgPortfolio from '../assets/images/projects/portfolio-accueil.webp';
 import type { TechLogoName } from '../components/TechLogo';
 
 export const person = {
@@ -101,6 +102,8 @@ export type Project = {
   pixelArt?: boolean;
 };
 
+const portfolioRepo = 'https://github.com/kkafe/kkafe.github.io';
+
 export const projects: Project[] = [
   {
     id: 'projet-ecommerce',
@@ -163,6 +166,24 @@ export const projects: Project[] = [
     tech: ['SQL'],
     image: imgBaseDeDonnees,
     imageAlt: 'Modèle conceptuel réalisé avec WinDesign : client, commande, article, catégorie, contact et liste de prix',
+  },
+  {
+    id: 'projet-portfolio',
+    category: 'Site web',
+    title: 'Ce portfolio',
+    context: 'Projet personnel',
+    description:
+      'Le site que vous visitez : conçu et développé de A à Z pour présenter mon parcours, mes projets et mes compétences, avec un design revu et vérifié par une relecture de design.',
+    highlights: [
+      'Interface en React et TypeScript, styles avec Tailwind CSS',
+      'Liens dans les deux sens entre chaque projet et les compétences qu’il prouve',
+      'Chargement à la demande et animations allégées : note de performance de 89/100 sur téléphone',
+      'Mis en ligne automatiquement sur GitHub Pages à chaque modification du code',
+    ],
+    tech: ['React', 'TypeScript', 'CSS', 'Git', 'Vibe coding'],
+    link: { label: 'Voir le code', href: portfolioRepo },
+    image: imgPortfolio,
+    imageAlt: 'Page d’accueil du portfolio : nom, intitulé « Stagiaire développeur », boutons et photo de profil',
   },
 ];
 
@@ -232,8 +253,6 @@ export type Competence = {
   note?: string;
 };
 
-const portfolioRepo = 'https://github.com/kkafe/kkafe.github.io';
-
 export const competences: Competence[] = [
   {
     id: 'developper',
@@ -257,7 +276,7 @@ export const competences: Competence[] = [
     before: 'Des programmes qui fonctionnaient, sans me soucier de leur rapidité.',
     now: 'Je mesure ce qui ralentit une application et je le corrige.',
     proofs: [
-      { label: 'Ce portfolio', href: portfolioRepo, comment: 'Chargement à la demande et animations allégées : une note de performance de 89/100 sur téléphone.' },
+      { label: 'Ce portfolio', href: '#projet-portfolio', comment: 'Chargement à la demande et animations allégées : une note de performance de 89/100 sur téléphone.' },
     ],
   },
   {
@@ -269,7 +288,7 @@ export const competences: Competence[] = [
     now: 'Une première expérience en entreprise, et la mise en ligne automatique de mes projets.',
     proofs: [
       { label: 'Sogéa', href: '#experience-sogea', comment: 'Mise à jour de l’inventaire du matériel et des logiciels.' },
-      { label: 'Ce portfolio', href: portfolioRepo, comment: 'Mis en ligne automatiquement à chaque modification du code.' },
+      { label: 'Ce portfolio', href: '#projet-portfolio', comment: 'Mis en ligne automatiquement à chaque modification du code.' },
     ],
     note: 'C’est la compétence que j’ai le moins pratiquée : je souhaite la renforcer.',
   },
