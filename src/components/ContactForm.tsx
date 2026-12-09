@@ -26,10 +26,13 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...data, _subject: `Portfolio : message de ${data.name}`, _template: 'table' }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      // FormSubmit répond toujours en JSON ; « success » vaut "false" tant que l'adresse n'est pas activée
+      const json = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message ?? String(res.status));
       form.reset();
       setStatus('sent');
-    } catch {
+    } catch (err) {
+      console.warn('Formulaire de contact :', err);
       setStatus('error');
     }
   };
