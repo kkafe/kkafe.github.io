@@ -1,89 +1,83 @@
 /*
- * Formulaire de contact. Le site est statique (GitHub Pages) : les messages sont transmis par e-mail
- * grâce au service gratuit FormSubmit. La toute première fois, FormSubmit envoie un e-mail d'activation
- * à l'adresse du site : il suffit de cliquer sur « Activate » pour recevoir les messages suivants.
+ * Formulaire de contact. Le site est statique (GitHub Pages) : à l'envoi, le formulaire ouvre la messagerie
+ * du visiteur avec le message déjà rédigé pour moi (lien mailto). Aucun service extérieur, rien à activer.
+ * Pour les visiteurs qui utilisent Gmail dans le navigateur, un lien ouvre le même message dans Gmail.
  */
 import { useState, type FormEvent } from 'react';
 import { person } from '../data/content';
 
-type Status = 'idle' | 'sending' | 'sent' | 'error';
+type Draft = { subject: string; body: string };
+type Values = { name: string; subject: string; message: string };
 
 const field =
   'mt-1.5 w-full rounded-lg border border-on-accent/30 bg-on-accent/10 px-4 py-3 text-on-accent placeholder:text-on-accent/65 transition-colors duration-200 focus:border-on-accent focus:bg-on-accent/15 focus:outline-none';
 
 export default function ContactForm() {
-  const [status, setStatus] = useState<Status>('idle');
+  const [draft, setDraft] = useState<Draft | null>(null);
+  // Ce que le visiteur a tapé, pour le retrouver s'il revient modifier son message
+  const [values, setValues] = useState<Values>({ name: '', subject: '', message: '' });
 
-  const submit = async (e: FormEvent<HTMLFormElement>) => {
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
-    if (data._honey) return; // champ invisible rempli : c'est un robot
-    setStatus('sending');
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${person.email}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...data, _subject: `Portfolio : message de ${data.name}`, _template: 'table' }),
-      });
-      // FormSubmit répond toujours en JSON ; « success » vaut "false" tant que l'adresse n'est pas activée
-      const json = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
-      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message ?? String(res.status));
-      form.reset();
-      setStatus('sent');
-    } catch (err) {
-      console.warn('Formulaire de contact :', err);
-      setStatus('error');
-    }
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get('name') ?? '').trim();
+    const rawSubject = String(data.get('subject') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    setValues({ name, subject: rawSubject, message });
+    const subject = rawSubject || `Message de ${name} depuis le portfolio`;
+    const body = `${message}\n\n${name}`;
+    setDraft({ subject, body });
+    window.location.href = `mailto:${person.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  if (status === 'sent') {
+  if (draft) {
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${person.email}&su=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
     return (
       <div role="status" className="rounded-2xl border border-on-accent/30 bg-on-accent/10 p-7">
-        <p className="text-[1.3rem] font-semibold">Message envoyé</p>
-        <p className="mt-2 opacity-85">Merci, je vous réponds dans les plus brefs délais.</p>
-        <button type="button" onClick={() => setStatus('idle')} className="mt-5 cursor-pointer font-medium underline underline-offset-4">
-          Envoyer un autre message
+        <p className="text-[1.3rem] font-semibold">Votre messagerie s’ouvre</p>
+        <p className="mt-2 opacity-85">Le message est prêt : il ne reste plus qu’à cliquer sur « Envoyer » dans votre messagerie.</p>
+        <p className="mt-4 text-[0.95rem] opacity-85">
+          Rien ne s’est ouvert ?{' '}
+          <a href={gmail} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">
+            Ouvrir le message dans Gmail
+          </a>{' '}
+          ou écrivez-moi à{' '}
+          <a href={`mailto:${person.email}`} className="font-medium underline underline-offset-4">
+            {person.email}
+          </a>
+          .
+        </p>
+        <button type="button" onClick={() => setDraft(null)} className="mt-5 cursor-pointer font-medium underline underline-offset-4">
+          Modifier le message
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4" aria-label="Formulaire de contact">
+    <form onSubmit={submit} className="contact-form grid gap-4" aria-label="Formulaire de contact">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-[0.95rem] font-medium">
           Nom
-          <input name="name" required autoComplete="name" placeholder="Votre nom" className={field} />
+          <input name="name" required autoComplete="name" placeholder="Votre nom" defaultValue={values.name} className={field} />
         </label>
         <label className="block text-[0.95rem] font-medium">
-          E-mail
-          <input name="email" type="email" required autoComplete="email" placeholder="vous@exemple.fr" className={field} />
+          Objet
+          <input name="subject" placeholder="Proposition de stage" defaultValue={values.subject} className={field} />
         </label>
       </div>
       <label className="block text-[0.95rem] font-medium">
         Message
-        <textarea name="message" required rows={5} placeholder="Votre message" className={`${field} resize-y`} />
+        <textarea name="message" required rows={5} placeholder="Votre message" defaultValue={values.message} className={`${field} resize-y`} />
       </label>
-      {/* Piège à robots : invisible pour les visiteurs */}
-      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={status === 'sending'}
-          className="inline-flex cursor-pointer items-center rounded-lg bg-on-accent px-6 py-3 font-medium text-accent transition-transform duration-200 active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex cursor-pointer items-center rounded-lg bg-on-accent px-6 py-3 font-medium text-accent transition-transform duration-200 active:scale-[0.98]"
         >
-          {status === 'sending' ? 'Envoi en cours…' : 'Envoyer le message'}
+          Envoyer le message
         </button>
-        <p aria-live="polite" className="text-[0.95rem]">
-          {status === 'error' && (
-            <>
-              L’envoi n’a pas fonctionné. Écrivez-moi directement à{' '}
-              <a href={`mailto:${person.email}`} className="font-medium underline underline-offset-4">{person.email}</a>.
-            </>
-          )}
-        </p>
+        <p className="text-[0.92rem] opacity-75">Votre messagerie s’ouvrira avec le message prêt à envoyer.</p>
       </div>
     </form>
   );

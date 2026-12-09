@@ -12,7 +12,7 @@ Portfolio personnel d'un étudiant en 3e année de BUT Informatique à l'IUT de 
 - **Animations fluides** : les animations liées au défilement sont calculées par le navigateur (CSS `animation-timeline`), sans JavaScript pendant le scroll.
 - **Six compétences** en accordéon, ouvertes au survol : pour chacune, ma progression et les projets qui la prouvent.
 - **Liens entre projets et compétences** dans les deux sens : chaque projet renvoie aux compétences qu'il mobilise, chaque compétence renvoie à ses preuves.
-- **Formulaire de contact** qui transmet les messages par e-mail (service FormSubmit), sans serveur.
+- **Formulaire de contact** qui ouvre la messagerie du visiteur avec le message déjà rédigé (ou Gmail dans le navigateur), sans serveur ni service extérieur.
 - **Cartes de présentation** (fenêtres `<dialog>` accessibles) pour chaque langage et chaque pays visité, avec photo du monument.
 - **Globe interactif** des voyages, dessiné en canvas (environ 7 000 points), chargé seulement à l'approche de la section.
 - **Mode clair et sombre**, mémorisé dans le navigateur.

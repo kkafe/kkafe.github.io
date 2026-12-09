@@ -240,3 +240,12 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Champs remplis automatiquement par le navigateur : on garde les couleurs du bloc Contact */
+.contact-form input:-webkit-autofill,
+.contact-form input:-webkit-autofill:hover,
+.contact-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-on-accent);
+  box-shadow: 0 0 0 1000px color-mix(in oklab, var(--color-on-accent) 10%, var(--color-accent)) inset;
+  caret-color: var(--color-on-accent);
+}
