@@ -30,6 +30,8 @@ function ProjectCard({ p, onZoom }: { p: Project; onZoom: (p: Project) => void }
         >
           <img
             src={p.image}
+            srcSet={p.imageSet}
+            sizes="(min-width: 768px) 38rem, 80vw"
             alt={p.imageAlt ?? `Capture d’écran du projet ${p.title}`}
             loading="lazy"
             decoding="async"
@@ -162,7 +164,7 @@ export default function Projects() {
           viewport={inView}
           role="region"
           aria-roledescription="carrousel"
-          aria-label="Projets réalisés"
+          aria-label="Carrousel des projets"
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }

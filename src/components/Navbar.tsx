@@ -10,8 +10,8 @@ import { ease } from '../animations/variants';
 const ids = nav.map((n) => n.id);
 
 /** Barre de navigation fixe : signature à gauche, rubriques, bouton de contact et thème à droite. */
-export default function Navbar() {
-  const active = useActiveSection(ids);
+export default function Navbar({ ready = true }: { ready?: boolean }) {
+  const active = useActiveSection(ids, ready);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();

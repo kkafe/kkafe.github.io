@@ -36,7 +36,7 @@ export default function SkillsAccordion() {
   }, []);
 
   return (
-    <div className="flex flex-col gap-3 md:h-[36rem] md:flex-row">
+    <div className="flex flex-col gap-3 md:h-[42rem] md:flex-row">
       {competences.map((c, i) => {
         const on = i === active;
         return (

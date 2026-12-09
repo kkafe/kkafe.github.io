@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 
 /** Renvoie l'id de la section affichée au milieu de l'écran (pour surligner le menu). */
-export default function useActiveSection(ids: string[]) {
+export default function useActiveSection(ids: string[], ready = true) {
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
+    if (!ready) return;
     const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
     let mid: string | null = null;
     let atTop = scrollY < 80;
@@ -38,6 +39,6 @@ export default function useActiveSection(ids: string[]) {
       top.disconnect();
       bottom.disconnect();
     };
-  }, [ids]);
+  }, [ids, ready]);
   return active;
 }

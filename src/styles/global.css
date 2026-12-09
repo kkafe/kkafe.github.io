@@ -249,3 +249,47 @@
   box-shadow: 0 0 0 1000px color-mix(in oklab, var(--color-on-accent) 10%, var(--color-accent)) inset;
   caret-color: var(--color-on-accent);
 }
+
+/* Entrée de l'accueil : un seul moment, en CSS, dès le premier affichage */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-fade {
+    animation: hero-fade 0.8s ease-out both;
+  }
+  .hero-photo {
+    animation: hero-photo 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+  .hero-photo img {
+    animation: hero-photo-zoom 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
+@keyframes hero-photo {
+  from { clip-path: inset(6% 6% 6% 6% round 24px); }
+  to { clip-path: inset(0 0 0 0 round 24px); }
+}
+@keyframes hero-photo-zoom {
+  from { transform: scale(1.08); }
+}
+
+/* Sections hors écran : le navigateur ne les calcule qu'à l'approche (affichage plus rapide) */
+.mood-panel {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+
+/* Surfaces du navigateur aux couleurs du site : curseur de saisie et barre de défilement */
+input,
+textarea {
+  caret-color: var(--color-accent);
+}
+html {
+  scrollbar-color: color-mix(in oklab, var(--color-ink) 28%, transparent) transparent;
+}

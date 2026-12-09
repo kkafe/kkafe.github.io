@@ -37,7 +37,7 @@ Portfolio personnel d'un étudiant en 3e année de BUT Informatique à l'IUT de 
 - Code découpé : le globe et les fonctions d'animation sont chargés à part, après l'ouverture de la page.
 - Police de la signature réduite aux seules lettres utilisées (5 Ko au lieu de 75 Ko).
 - Images au format WebP, chargées seulement quand elles arrivent à l'écran.
-- Note Lighthouse mobile : 89 en performance, 100 en bonnes pratiques.
+- Notes Lighthouse sur téléphone : 97 en performance, 100 en accessibilité, en bonnes pratiques et en référencement.
 
 ## Structure du code
 

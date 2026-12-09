@@ -4,10 +4,13 @@
  * le site se met à jour tout seul (npm run dev).
  */
 import imgEcommerce from '../assets/images/projects/ecommerce-maison-rose.webp';
+import imgEcommerceSmall from '../assets/images/projects/ecommerce-maison-rose-800.webp';
 import imgArbresAlgebriques from '../assets/images/projects/arbres-algebriques-schema-relationnel.webp';
+import imgArbresAlgebriquesSmall from '../assets/images/projects/arbres-algebriques-schema-relationnel-800.webp';
 import imgBomberman from '../assets/images/projects/bomberman.webp';
 import imgBaseDeDonnees from '../assets/images/projects/base-de-donnees-windesign.webp';
 import imgPortfolio from '../assets/images/projects/portfolio-accueil.webp';
+import imgPortfolioSmall from '../assets/images/projects/portfolio-accueil-800.webp';
 import type { TechLogoName } from '../components/TechLogo';
 
 export const person = {
@@ -85,6 +88,7 @@ export const experiences: Job[] = [
  * link : facultatif, par exemple le dépôt GitHub du projet
  * Les compétences affichées sur la carte sont déduites automatiquement des preuves listées dans « competences » plus bas.
  * image : capture d'écran du projet (dossier assets/images/projects), affichée dans le carrousel et agrandie au clic
+ * imageSet : facultatif, versions de la capture et leur largeur (une petite version pour les écrans ordinaires)
  * imageAlt : description de la capture pour les lecteurs d'écran
  * pixelArt : true pour une image en pixels (jeu), agrandie sans flou
  */
@@ -98,6 +102,7 @@ export type Project = {
   tech?: TechLogoName[];
   link?: { label: string; href: string };
   image?: string;
+  imageSet?: string;
   imageAlt?: string;
   pixelArt?: boolean;
 };
@@ -119,6 +124,7 @@ export const projects: Project[] = [
     ],
     tech: ['PHP', 'HTML', 'CSS', 'JavaScript', 'SQL', 'MySQL', 'Git'],
     image: imgEcommerce,
+    imageSet: `${imgEcommerceSmall} 800w, ${imgEcommerce} 1179w`,
     imageAlt: 'Page d’accueil du site e-commerce Maison Rose : collection Prestige et bouton « Voir la boutique »',
   },
   {
@@ -138,6 +144,7 @@ export const projects: Project[] = [
     ],
     tech: ['React', 'JavaScript', 'Python', 'Django', 'SQL', 'MariaDB', 'Docker', 'Git'],
     image: imgArbresAlgebriques,
+    imageSet: `${imgArbresAlgebriquesSmall} 800w, ${imgArbresAlgebriques} 1600w`,
     imageAlt: 'Outil de modélisation : définition des tables à gauche et aperçu du schéma relationnel à droite',
   },
   {
@@ -175,11 +182,12 @@ export const projects: Project[] = [
     highlights: [
       'Interface en React et TypeScript, styles avec Tailwind CSS',
       'Liens dans les deux sens entre chaque projet et les compétences qu’il prouve',
-      'Chargement à la demande et animations allégées : note de performance de 89/100 sur téléphone',
+      'Chargement à la demande et animations allégées : note de performance de 97/100 sur téléphone',
       'Mis en ligne automatiquement sur GitHub Pages à chaque modification du code',
     ],
     tech: ['React', 'TypeScript', 'CSS', 'Git', 'Vibe coding'],
     image: imgPortfolio,
+    imageSet: `${imgPortfolioSmall} 800w, ${imgPortfolio} 1440w`,
     imageAlt: 'Page d’accueil du portfolio : nom, intitulé « Stagiaire développeur », boutons et photo de profil',
   },
 ];
@@ -273,7 +281,7 @@ export const competences: Competence[] = [
     before: 'Des programmes qui fonctionnaient, sans me soucier de leur rapidité.',
     now: 'Je mesure ce qui ralentit une application et je le corrige.',
     proofs: [
-      { label: 'Ce portfolio', href: '#projet-portfolio', comment: 'Chargement à la demande et animations allégées : une note de performance de 89/100 sur téléphone.' },
+      { label: 'Ce portfolio', href: '#projet-portfolio', comment: 'Chargement à la demande et animations allégées : une note de performance de 97/100 sur téléphone.' },
     ],
   },
   {
